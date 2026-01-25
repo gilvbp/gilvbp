@@ -21,7 +21,7 @@
 - Technologies: C++, Vulkan, Linux, Wine, Proton
 
 
-####  [ckb-next](https://github.com/ckb-next/ckb-next)
+#### [ckb-next](https://github.com/ckb-next/ckb-next)
 - Contributor to the open-source Corsair peripheral driver and configuration tool for Linux.
 - Work includes device support fixes, UI improvements, and HID protocol patches.
 
