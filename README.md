@@ -1,65 +1,50 @@
-<h1 align="center"><img src="https://raw.githubusercontent.com/iampavangandhi/iampavangandhi/master/gifs/Hi.gif" width="30px"> I'm Gil Vicente</h1>
+# Hi, I'm Gil Vicente 👋
 
-<p align="center">
-   Linux developer • Open source contributor • Vulkan & Wine enthusiast • AI / Big Data Advocate 
-</p>
+**Software engineer · Linux developer · Open source contributor**  
+São Paulo, Brazil 🇧🇷 · [LinkedIn](https://www.linkedin.com/in/gil-vicente-b-333a443a/) · [Mastodon](https://mastodon.social/@gilvbp) · [Email](mailto:gilvbp@gmail.com)
 
--  GitHub member since September 3, 2012
--  Ask me about [Java](https://www.java.com/), [Scala](https://www.scala-lang.org/), [Python](https://www.python.org/) and [R](https://www.r-project.org/),
-[Kotlin](https://kotlinlang.org/), [C/C++](https://www.geeksforgeeks.org/c-plus-plus/)!
--  How to reach me: `gilvbp@gmail.com`
-- LinkedIn (https://www.linkedin.com/in/gil-vicente-b-333a443a/)
-- Mastodon (https://mastodon.social/@gilvbp)
+I’ve spent about 20 years writing Java. Today I design APIs, identity systems and data pipelines. My open source work starts with the Linux machine on my desk.
 
-![Visitors](https://visitor-badge.laobi.icu/badge?page_id=gilvbp.gilvbp)
+I run two identical RTX 3090s. That raised two questions I’ve worked on in code. How do I tell a game which GPU to use when both have the same name? And can I use the second GPU to generate frames while the first renders the game?
 
-### Open Source Contributions
+## Linux graphics
 
-#### [DXVK](https://github.com/doitsujin/dxvk)
--  [Add device filter by UUID](https://github.com/doitsujin/dxvk/commit/1e64bb8b8e45108f6d5599de8178ff01f5f7810a) – *Merged on May 30, 2025*
-- **Description:** Introduced support for filtering Vulkan devices by UUID, improving multi-GPU control and compatibility with tools like `DXVK_FILTER_DEVICE_UUID`. Useful for setups with discrete GPUs, passthrough (VFIO), or fine-tuned Vulkan environment control.
-- Technologies: C++, Vulkan, Linux, Wine, Proton
+### [DXVK](https://github.com/doitsujin/dxvk) · Selecting a GPU by UUID
 
+I added `DXVK_FILTER_DEVICE_UUID` to DXVK. It lets you select a specific Vulkan device even when a name filter matches both cards.
 
-#### [ckb-next](https://github.com/ckb-next/ckb-next)
-- Contributor to the open-source Corsair peripheral driver and configuration tool for Linux.
-- Work includes device support fixes, UI improvements, and HID protocol patches.
+**Merged** · [Read the upstream commit](https://github.com/doitsujin/dxvk/commit/1e64bb8b8e45108f6d5599de8178ff01f5f7810a)
 
-**languages and tools:**  
+### [lsfg-vk](https://github.com/gilvbp/lsfg-vk) · Frame generation on a second GPU
 
-[<code><img height="20" src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/java/java.png"></code>](https://www.java.com/)
-[<code><img height="20" src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/python/python.png"></code>](https://www.python.org/)
-[<code><img height="20" src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/scala/scala.png"></code>](https://www.scala-lang.org/)
-[<code><img height="20" src="https://i0.wp.com/www.cienciaedados.com/wp-content/uploads/2015/12/Apache-Spark-e-Data-Science-.png?w=420&ssl=1"></code>](https://spark.apache.org/)
-[<code><img height="20" src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/javascript/javascript.png"></code>](https://www.javascript.com/)
-[<code><img height="20" src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/nodejs/nodejs.png"></code>](https://nodejs.org/)
-[<code><img height="20" src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/php/php.png"></code>](https://www.php.net/)
-[<code><img height="20" src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/bash/bash.png"></code>](https://www.gnu.org/software/bash/)
-[<code><img height="20" src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/cpp/cpp.png"></code>](https://en.wikipedia.org/wiki/C%2B%2B)
-[<code><img height="20" src="https://toppng.com/uploads/preview/c-programming-icon-c-programming-language-logo-11562945679duaxtn3yq0.png"></code>](https://www.w3schools.com/c/index.php)
-[<code><img height="20" src="https://cdn.iconscout.com/icon/free/png-256/nginx-3521604-2945048.png"></code>](https://www.nginx.com/)
-[<code><img height="20" src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Apache_HTTP_server_logo_%282019-present%29.svg/1200px-Apache_HTTP_server_logo_%282019-present%29.svg.png"></code>](https://httpd.apache.org/)
-[<code><img height="20" src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/mysql/mysql.png"></code>](https://www.mysql.com/)
-[<code><img height="20" src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/mongodb/mongodb.png"></code>](https://www.mongodb.com/)
-[<code><img height="20" src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/postgresql/postgresql.png"></code>](https://www.postgresql.org/)
-[<code><img height="20" src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/firebase/firebase.png"></code>](https://firebase.google.com/)
-[<code><img height="20" src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/linux/linux.png"></code>](https://www.linux.org/)
-[<code><img height="20" src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/git/git.png"></code>](https://github.com/)
-[<code><img height="20" src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/docker/docker.png"></code>](https://www.docker.com/)
-[<code><img height="20" src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/atom/atom.png"></code>](https://atom.io/)
-[<code><img height="20" src="https://code.visualstudio.com/assets/favicon.ico"></code>](https://code.visualstudio.com/)
-[<code><img height="20" src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/aws/aws.png"></code>](https://aws.amazon.com/)
-[<code><img height="20" src="https://uploads-ssl.webflow.com/5fa58eb04302c6e6eb23144c/5fe100c0445605e87d65282e_40583b9485486616cc310cf5c5282b85.png"></code>](https://cloud.google.com)
-[<code><img height="20" src="https://www.r-project.org/Rlogo.png"></code>](https://www.r-project.org/)
-[<code><img height="20" src="https://logowik.com/content/uploads/images/kotlin.jpg"></code>](https://kotlinlang.org/)
+In my fork, I added an NVLink transfer path so the second GPU can generate frames without routing image data through system RAM. This also gave me a way around a DMA-BUF import failure on my setup.
 
+I tested the two cards in Cyberpunk 2077 at 4K. The benchmark notes separate measured game FPS from estimated output including generated frames.
 
-📈 my github stats
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=gilvbp&layout=compact&theme=gotham" alt="Top Languages" />&nbsp;&nbsp;&nbsp;
-<img src="https://github-readme-stats.vercel.app/api?username=gilvbp&show_icons=true&theme=gotham" alt="gilvbp" />
-</p>
+**Experimental fork** · [Implementation](https://github.com/gilvbp/lsfg-vk/tree/feat/hud) · [NVLink setup and benchmarks](https://github.com/gilvbp/lsfg-vk/blob/feat/hud/docs/NVLink-Guide.md#cyberpunk-2077)
 
+## Linux peripherals
 
-  
- 
+### [ckb-next](https://github.com/ckb-next/ckb-next) · Corsair Scimitar RGB Elite Wireless
+
+I added experimental support for the Scimitar RGB Elite Wireless. I traced a macro issue to how the daemon looked up button names and moved the mapping into the daemon, keeping the existing GUI keymaps intact for other Scimitar models.
+
+I tested the side buttons, macros, scroll wheel, DPI and RGB lighting through the Slipstream receiver on Linux.
+
+**Open pull request** · [Review PR #997](https://github.com/ckb-next/ckb-next/pull/997)
+
+## Tools I work with
+
+| Area | Technologies |
+| --- | --- |
+| Linux & graphics | C, C++, Vulkan, CUDA, Wine, Proton, Wayland |
+| Backend & identity | Java, Kotlin, Node.js, Apigee, Ping Identity |
+| Data engineering | Python, Scala, SQL, Apache Beam, Dataflow, BigQuery |
+| Infrastructure | Google Cloud, Terraform, Bash |
+
+## My Linux workstation
+
+**AMD Ryzen Threadripper 7970X** · **2 × NVIDIA RTX 3090** connected via NVLink · 64 GB DDR5  
+Arch Linux / CachyOS · GNOME on Wayland · Five monitors
+
+I use this setup to investigate frame pacing, HDR and how applications share buffers across GPUs.
