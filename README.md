@@ -48,3 +48,10 @@ I tested the side buttons, macros, scroll wheel, DPI and RGB lighting through th
 Arch Linux / CachyOS · GNOME on Wayland · Five monitors
 
 I use this setup to investigate frame pacing, HDR and how applications share buffers across GPUs.
+
+## 📈 GitHub stats
+
+<p align="center">
+  <img width="48%" src="./profile/stats.svg" alt="Commits, pull requests, reviews, issues and weekly contributions over the past year" />
+  <img width="48%" src="./profile/languages.svg" alt="Most used languages by code size in my public repositories, excluding forks" />
+</p>
