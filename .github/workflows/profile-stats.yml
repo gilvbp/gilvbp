@@ -1,0 +1,94 @@
+name: GitHub profile stats
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 6 * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/profile-stats.yml']
+permissions:
+  contents: write
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Render public activity and languages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api graphql --paginate -f query='
+            query($endCursor: String) {
+              user(login:"gilvbp") {
+                contributionsCollection {
+                  totalCommitContributions
+                  totalPullRequestContributions
+                  totalPullRequestReviewContributions
+                  totalIssueContributions
+                  contributionCalendar { weeks { contributionDays { contributionCount } } }
+                }
+                repositories(first:50,after:$endCursor,privacy:PUBLIC,isFork:false,ownerAffiliations:[OWNER]) {
+                  pageInfo { hasNextPage endCursor }
+                  nodes { languages(first:20,orderBy:{field:SIZE,direction:DESC}) {
+                    edges { size node { name color } }
+                  } }
+                }
+              }
+            }' --slurp > "$RUNNER_TEMP/profile.json"
+          python3 - <<'PY'
+          import json, os
+          from collections import Counter
+          from html import escape
+          from pathlib import Path
+          from xml.etree import ElementTree
+          pages = json.loads((Path(os.environ['RUNNER_TEMP'])/'profile.json').read_text())
+          users = [page['data']['user'] for page in pages]
+          stats = users[0]['contributionsCollection']
+          sizes, colors = Counter(), {}
+          for user in users:
+              for repo in user['repositories']['nodes']:
+                  for edge in repo['languages']['edges']:
+                      lang = edge['node']['name']
+                      sizes[lang] += edge['size']
+                      colors[lang] = edge['node']['color'] or '#99aabb'
+          out = Path('profile')
+          out.mkdir(exist_ok=True)
+          def label(x,y,text,size=14,color='#d3e5e9',weight=400,anchor='start'):
+              return f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}" font-weight="{weight}" text-anchor="{anchor}">{escape(str(text))}</text>'
+          def save(name,title,caption,body):
+              svg = '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="218" viewBox="0 0 400 218" font-family="Segoe UI,Ubuntu,sans-serif">'
+              svg += f'<title>{title}</title><rect width="400" height="218" rx="12" fill="#0c1014"/>'
+              svg += label(22,33,title,20,'#2aa889',700)+label(22,54,caption,12,'#96adb9')+body+'</svg>'
+              ElementTree.fromstring(svg)
+              (out/(name+'.svg')).write_text(svg+'\n')
+          weeks = stats['contributionCalendar']['weeks'][-51:]
+          counts = [sum(d['contributionCount'] for d in w['contributionDays']) for w in weeks]
+          body = ''
+          for i,(key,title) in enumerate([('Commit','Commits'),('PullRequest','Pull requests'),('PullRequestReview','PR reviews'),('Issue','Issues opened')]):
+              y = 81+i*25
+              body += label(22,y,title)+label(378,y,format(stats['total'+key+'Contributions'],','),16,'#fff',700,'end')
+          for i,n in enumerate(counts):
+              h = 2+30*(n/max(1,max(counts)))**0.5
+              body += f'<rect x="{22+7*i}" y="{200-h:.1f}" width="5" height="{h:.1f}" rx="2" fill="#2aa889"/>'
+          save('stats','GitHub activity','Past 12 months · Weekly contributions below',body)
+          top = sizes.most_common(6)
+          assert top
+          x, body = 22, ''
+          for i,(lang,n) in enumerate(top):
+              width = 356*n/sum(v for _,v in top)
+              body += f'<rect x="{x:.2f}" y="74" width="{width:.2f}" height="11" fill="{colors[lang]}"/>'
+              x += width
+              a,b = 27+181*(i%2),118+34*(i//2)
+              body += f'<circle cx="{a}" cy="{b-5}" r="5" fill="{colors[lang]}"/>'
+              body += label(a+12,b,lang,13)+label(a+166,b,f'{width/356:.1%}',13,'#96adb9',400,'end')
+          save('languages','Top languages','Share of top languages by bytes · Public non-forks',body)
+          PY
+      - name: Save changed cards
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add profile/stats.svg profile/languages.svg
+          git diff --cached --quiet && exit 0
+          git commit -m 'Refresh profile stats'
+          git push
