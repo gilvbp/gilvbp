@@ -89,6 +89,19 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add profile/stats.svg profile/languages.svg
+          if [ "$(git hash-object README.md)" = "b07ec954f7fcbdd0f9c40db970abc2935accb7a9" ]; then
+            cat >> README.md <<'MARKDOWN'
+          
+          ## 📈 GitHub stats
+          
+          <p align="center">
+            <img width="48%" src="./profile/stats.svg" alt="Commits, pull requests, reviews, issues and weekly contributions over the past year" />
+            <img width="48%" src="./profile/languages.svg" alt="Most used languages by code size in my public repositories, excluding forks" />
+          </p>
+          MARKDOWN
+            git add README.md
+          fi
           git diff --cached --quiet && exit 0
           git commit -m 'Refresh profile stats'
+          git pull --rebase origin main
           git push
